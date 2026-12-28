@@ -597,6 +597,9 @@ fun Context.canAccessGlobalConfig(): Boolean {
 }
 
 fun Context.hasThankYouUnlock(): Boolean {
+    // this fork has no paid features
+    if (resources.getBoolean(R.bool.is_paid_app) || !packageName.startsWith("org.fossify")) return true
+
     return when {
         isThankYouInstalled() -> {
             if (!baseConfig.hadThankYouInstalled) {

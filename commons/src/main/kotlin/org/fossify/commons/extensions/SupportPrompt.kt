@@ -10,7 +10,8 @@ private const val RATING_DELAY_MILLIS = 5L * DAY_MILLIS
 private const val DONATION_DELAY_MILLIS = 10L * DAY_MILLIS
 
 internal fun Activity.showAutomaticSupportPromptIfEligible() {
-    if (resources.getBoolean(R.bool.is_paid_app)) {
+    // no donation prompts for the original project outside of its own apps
+    if (resources.getBoolean(R.bool.is_paid_app) || !packageName.startsWith("org.fossify")) {
         return
     }
 

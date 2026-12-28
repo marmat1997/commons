@@ -69,7 +69,7 @@ class AboutActivity : BaseComposeActivity() {
                 val showGoogleRelations =
                     remember { resources.getBoolean(R.bool.is_google_play_build) }
                 val showGithubRelations = showGithubRelations()
-                val showDonationLinks = remember { !isThankYouInstalled() || !showGoogleRelations }
+                val showDonationLinks = false
                 val onEmailClickAlertDialogState = getOnEmailClickAlertDialogState()
                 AboutScreen(
                     goBack = ::finish,
@@ -101,14 +101,13 @@ class AboutActivity : BaseComposeActivity() {
                     socialSection = {
                         SocialSection(
                             onGithubClick = ::onGithubClick,
-                            onRedditClick = ::onRedditClick,
-                            onTelegramClick = ::onTelegramClick
+                            onUpstreamClick = ::onUpstreamClick
                         )
                     }
                 ) {
                     val (versionName, packageName) = getPackageInfo()
                     OtherSection(
-                        showMoreApps = showGoogleRelations,
+                        showMoreApps = false,
                         onMoreAppsClick = ::launchMoreAppsFromUsIntent,
                         onPrivacyPolicyClick = ::onPrivacyPolicyClick,
                         onLicenseClick = ::onLicenseClick,
@@ -122,7 +121,7 @@ class AboutActivity : BaseComposeActivity() {
     }
 
     private fun getGithubUrl(): String {
-        return "https://github.com/FossifyOrg/${intent.getStringExtra(APP_REPOSITORY_NAME)}"
+        return "https://github.com/marmat1997/${intent.getStringExtra(APP_REPOSITORY_NAME)}"
     }
 
     @Composable
@@ -190,45 +189,12 @@ class AboutActivity : BaseComposeActivity() {
 
     private fun launchIssueTracker() {
         launchViewIntent(
-            "${getGithubUrl()}/issues?q=is:open+is:issue+label:bug"
+            "${getGithubUrl()}/issues"
         )
     }
 
     private fun launchEmailIntent() {
-        val appVersion = getString(R.string.app_version, intent.getStringExtra(APP_VERSION_NAME))
-        val deviceOS = getString(R.string.device_os, Build.VERSION.RELEASE)
-        val newline = "\n"
-        val separator = "------------------------------"
-        val body = "$appVersion$newline$deviceOS$newline$separator$newline$newline"
-
-        val address = if (packageName.startsWith("org.fossify")) {
-            getString(R.string.my_email)
-        } else {
-            getString(R.string.my_fake_email)
-        }
-
-        val selectorIntent = Intent(ACTION_SENDTO)
-            .setData("mailto:$address".toUri())
-        val emailIntent = Intent(ACTION_SEND).apply {
-            putExtra(EXTRA_EMAIL, arrayOf(address))
-            putExtra(EXTRA_SUBJECT, appName)
-            putExtra(EXTRA_TEXT, body)
-            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-            selector = selectorIntent
-        }
-
-        try {
-            startActivity(emailIntent)
-        } catch (e: ActivityNotFoundException) {
-            val chooser = createChooser(emailIntent, getString(R.string.send_email))
-            try {
-                startActivity(chooser)
-            } catch (e: Exception) {
-                toast(R.string.no_email_client_found)
-            }
-        } catch (e: Exception) {
-            showErrorToast(e)
-        }
+        launchViewIntent("${getGithubUrl()}/issues")
     }
 
     private fun onRateThisAppClick() {
@@ -266,23 +232,16 @@ class AboutActivity : BaseComposeActivity() {
     }
 
     private fun onGithubClick() {
-        launchViewIntent("https://github.com/FossifyOrg")
+        launchViewIntent(getGithubUrl())
     }
 
-    private fun onRedditClick() {
-        launchViewIntent("https://www.reddit.com/r/Fossify")
+    private fun onUpstreamClick() {
+        launchViewIntent("https://github.com/FossifyOrg/Gallery")
     }
 
-
-    private fun onTelegramClick() {
-        launchViewIntent("https://t.me/Fossify")
-    }
 
     private fun onPrivacyPolicyClick() {
-        val appId = baseConfig.appId.removeSuffix(".debug")
-            .removePrefix("org.fossify.")
-        val url = "https://www.fossify.org/policy/$appId"
-        launchViewIntent(url)
+        launchViewIntent("${getGithubUrl()}/blob/fotos-en-movimiento/PRIVACY.md")
     }
 
     private fun onLicenseClick() {

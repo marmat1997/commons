@@ -166,7 +166,7 @@ internal fun AboutSection(
 
         TwoLinerTextItem(
             click = onEmailClick,
-            text = stringResource(id = R.string.my_email),
+            text = stringResource(id = R.string.contact_us),
             icon = R.drawable.ic_contact_support_outline_vector
         )
         SettingsHorizontalDivider()
@@ -176,8 +176,7 @@ internal fun AboutSection(
 @Composable
 internal fun SocialSection(
     onGithubClick: () -> Unit,
-    onRedditClick: () -> Unit,
-    onTelegramClick: () -> Unit,
+    onUpstreamClick: () -> Unit,
 ) {
     SettingsGroup(title = {
         SettingsTitleTextComponent(
@@ -192,14 +191,10 @@ internal fun SocialSection(
             tint = SimpleTheme.colorScheme.onSurface
         )
         SocialText(
-            click = onRedditClick,
-            text = stringResource(id = R.string.reddit),
-            icon = R.drawable.ic_reddit_vector,
-        )
-        SocialText(
-            click = onTelegramClick,
-            text = stringResource(id = R.string.telegram),
-            icon = R.drawable.ic_telegram_vector,
+            click = onUpstreamClick,
+            text = stringResource(id = R.string.based_on_fossify),
+            icon = R.drawable.ic_github_vector,
+            tint = SimpleTheme.colorScheme.onSurface
         )
         SettingsHorizontalDivider()
     }
@@ -263,8 +258,7 @@ private fun AboutScreenPreview() {
             socialSection = {
                 SocialSection(
                     onGithubClick = {},
-                    onRedditClick = {},
-                    onTelegramClick = {}
+                    onUpstreamClick = {}
                 )
             }
         ) {
