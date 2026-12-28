@@ -595,7 +595,7 @@ fun Activity.openPathIntent(
             setDataAndType(newUri, mimeType)
             addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
 
-            if (applicationId == "org.fossify.gallery" || applicationId == "org.fossify.gallery.debug") {
+            if (applicationId.removeSuffix(".debug") in listOf("org.fossify.gallery", "com.marmat.anothergallery")) {
                 putExtra(IS_FROM_GALLERY, true)
             }
 
